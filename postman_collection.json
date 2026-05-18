@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "Airport Capacity Analyzer",
+    "_postman_id": "2c5d4d3a-0a7a-4d1a-9f2d-7ef4c1f8f0d1",
+    "description": "Coleção simples para testar a API de lotação máxima da sala de espera.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Calculate max simultaneous passengers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"n\": 3,\n  \"entries\": [1, 5, 7],\n  \"exits\": [9, 13, 12]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/max-simultaneous",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "max-simultaneous"]
+        },
+        "description": "Calcula o maior número de passageiros simultâneos na sala de espera."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
+
